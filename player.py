@@ -1,7 +1,16 @@
+from turtle import position
+
 import pygame
 
 import circleshape
-from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+from constants import (
+    LINE_WIDTH,
+    PLAYER_RADIUS,
+    PLAYER_SHOOT_SPEED,
+    PLAYER_SPEED,
+    PLAYER_TURN_SPEED,
+)
+from shot import Shot
 
 
 class Player(circleshape.CircleShape):
@@ -40,3 +49,12 @@ class Player(circleshape.CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
+
+    def shoot(self):
+        print(self.position)
+        shot = Shot(self.position[0], self.position[1])
+        unitvec = pygame.Vector2(0, 1)
+        rotated_vec = unitvec.rotate(self.rotation)
+        shot.velocity = PLAYER_SHOOT_SPEED * rotated_vec
